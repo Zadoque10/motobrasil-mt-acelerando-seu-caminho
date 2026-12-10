@@ -14,7 +14,7 @@ export function ModoCuiaba() {
   const [forced, setForced] = useState<boolean | null>(null);
   const [tipOpen, setTipOpen] = useState(true);
 
-  const hot = weather ? Math.max(weather.temp, weather.feels) >= HEAT_THRESHOLD : false;
+  const hot = weather ? weather.temp >= HEAT_THRESHOLD : false;
   const active = forced ?? hot;
 
   useEffect(() => {
@@ -22,7 +22,7 @@ export function ModoCuiaba() {
     return () => document.documentElement.classList.remove("modo-cuiaba");
   }, [active]);
 
-  const shown = weather ? Math.max(weather.temp, weather.feels) : null;
+  const shown = weather ? weather.temp : null;
 
   return (
     <>

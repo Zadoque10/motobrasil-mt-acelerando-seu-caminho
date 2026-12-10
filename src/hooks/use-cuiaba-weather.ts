@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { SITE } from "@/lib/site";
 
-/** A partir dessa temperatura (sensação térmica) o site entra no Modo Cuiabá. */
+/** A partir dessa temperatura (a do ar, não a sensação térmica) o site entra no Modo Cuiabá. */
 export const HEAT_THRESHOLD = 34;
 
 type Weather = { temp: number; feels: number };
