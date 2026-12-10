@@ -243,7 +243,7 @@ export function CinematicHero() {
         >
           <div className="container mx-auto px-4 pt-28 md:pt-0 md:-mt-24">
             <span className="inline-flex items-center gap-2 text-xs md:text-sm font-semibold uppercase tracking-[0.2em] text-secondary mb-5">
-              <MapPin className="w-4 h-4" /> Dom Aquino · Pedra 90 · {SITE.address.city}-{SITE.address.state}
+              <MapPin className="w-4 h-4" /> Av. General Mello · Pedra 90 · {SITE.address.city}-{SITE.address.state}
             </span>
             <h1 className="heading-xl text-white mb-6 leading-[0.92] max-w-4xl drop-shadow-[0_4px_24px_rgba(0,0,0,0.6)]">
               Sua moto em <span className="text-gradient">boas mãos</span> há {yearsInBusiness()} anos
