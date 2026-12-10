@@ -1,6 +1,6 @@
 import { Lock } from "lucide-react";
 import logo from "@/assets/logo-white.png";
-import { SITE, UNITS, telLink, waLink } from "@/lib/site";
+import { PHOTOS, SITE, UNITS, telLink, waLink } from "@/lib/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -54,6 +54,22 @@ export function Footer() {
             <Lock className="w-3 h-3" /> Área do funcionário
           </a>
         </div>
+      </div>
+      <div className="container mx-auto px-4 pb-24 md:pb-5 text-[10px] leading-relaxed text-muted-foreground/70">
+        Fotos ilustrativas via Wikimedia Commons:{" "}
+        {Object.values(PHOTOS).map((p, i, all) => (
+          <span key={p.file}>
+            <a
+              href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.file)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-secondary"
+            >
+              {p.author}
+            </a>{" "}
+            ({p.license}){i < all.length - 1 ? ", " : "."}
+          </span>
+        ))}
       </div>
       <div className="h-1 w-full bg-gradient-brasil" />
     </footer>

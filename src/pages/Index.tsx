@@ -1,9 +1,12 @@
 import { Header } from "@/components/Header";
-import { HeroSection } from "@/components/HeroSection";
+import { CinematicHero } from "@/components/CinematicHero";
 import { ServicesSection } from "@/components/ServicesSection";
 import { MechanicsSection } from "@/components/MechanicsSection";
 import { PartsSection } from "@/components/PartsSection";
-import { RentalSection } from "@/components/RentalSection";
+import { GaragemSection } from "@/components/GaragemSection";
+import { MuseuSection } from "@/components/MuseuSection";
+import { MascotGuide } from "@/components/MascotGuide";
+import { ModoCuiaba } from "@/components/ModoCuiaba";
 import { AboutSection } from "@/components/AboutSection";
 import { FaqSection } from "@/components/FaqSection";
 import { ContactSection } from "@/components/ContactSection";
@@ -15,17 +18,20 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Header />
       <main>
-        <HeroSection />
+        <CinematicHero />
         <ServicesSection />
         <MechanicsSection />
         <PartsSection />
-        <RentalSection />
+        <GaragemSection />
         <AboutSection />
+        <MuseuSection />
         <FaqSection />
         <ContactSection />
       </main>
       <Footer />
       <WhatsAppButton />
+      <ModoCuiaba />
+      <MascotGuide />
     </div>
   );
 };

@@ -131,3 +131,51 @@
 html {
   scroll-behavior: smooth;
 }
+
+/* ---------------------------------------------------------------------- */
+/* Modo Cuiabá: quando o calor passa do limite, os destaques esquentam      */
+/* ---------------------------------------------------------------------- */
+html.modo-cuiaba {
+  --secondary: 28 98% 55%;
+  --ring: 20 90% 50%;
+}
+
+html.modo-cuiaba .text-gradient {
+  background-image: linear-gradient(135deg, hsl(45 100% 55%), hsl(18 95% 52%));
+}
+
+.heat-haze {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(255, 120, 20, 0.16), transparent 60%),
+    radial-gradient(80% 40% at 50% 100%, rgba(255, 80, 0, 0.1), transparent 70%);
+}
+
+html.modo-cuiaba .heat-haze {
+  opacity: 1;
+  animation: heat-wobble 6s ease-in-out infinite;
+}
+
+@keyframes heat-wobble {
+  0%, 100% { filter: hue-rotate(0deg); transform: translateY(0); }
+  50% { filter: hue-rotate(-8deg); transform: translateY(-4px); }
+}
+
+.heat-pulse {
+  animation: heat-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes heat-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 120, 20, 0.45); }
+  50% { box-shadow: 0 0 0 10px rgba(255, 120, 20, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html.modo-cuiaba .heat-haze, .heat-pulse { animation: none; }
+}

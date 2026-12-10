@@ -11,6 +11,7 @@ const navLinks = [
   { label: "Peças", href: "#pecas" },
   { label: "Aluguel", href: "#aluguel" },
   { label: "Sobre", href: "#sobre" },
+  { label: "História", href: "#museu" },
   { label: "Contato", href: "#contato" },
 ];
 
